@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Color Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Logo Color Guesser</h1>
+            <p class="subtitle">Can you guess the brand from its colors?</p>
+        </header>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="all">All Logos</button>
+            <button class="mode-btn" data-mode="tech">Tech</button>
+            <button class="mode-btn" data-mode="food">Fast Food</button>
+            <button class="mode-btn" data-mode="retail">Retail</button>
+            <button class="mode-btn" data-mode="auto">Automotive</button>
+        </div>
+
+        <div class="game-area">
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="score-label">Score:</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">Streak:</span>
+                    <span class="score-value" id="streak">0</span>
+                </div>
+            </div>
+
+            <div class="color-display" id="colorDisplay">
+                <!-- Colors will be inserted here -->
+            </div>
+
+            <div class="guess-section">
+                <input
+                    type="text"
+                    id="guessInput"
+                    placeholder="Enter company name..."
+                    autocomplete="off"
+                >
+                <button id="submitBtn">Submit</button>
+                <button id="skipBtn">Skip</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <div class="result-modal hidden" id="resultModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="resultTitle"></h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <div class="logo-reveal" id="logoReveal">
+                    <!-- Logo image will be shown here -->
+                </div>
+                <div class="share-card" id="shareCard">
+                    <div class="card-content">
+                        <h3 id="cardCompany"></h3>
+                        <div class="card-colors" id="cardColors"></div>
+                        <p class="card-text">I guessed this logo from just its colors!</p>
+                        <p class="card-game">Logo Color Guesser</p>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="shareBtn">Share Card</button>
+                    <button id="nextBtn" class="primary">Next Logo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="logos.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
